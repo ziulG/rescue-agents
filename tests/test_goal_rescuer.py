@@ -1,3 +1,4 @@
+
 """Socorrista Sequencial — Agente Baseado em Objetivos.
 
 Amarra a regra FIFO estrita: resgata na ordem exata recebida, mesmo que a

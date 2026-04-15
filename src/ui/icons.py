@@ -1,4 +1,24 @@
-"""Ícones desenhados via pygame.draw — sem dependência de assets externos."""
+"""Ícones desenhados via pygame.draw — sem dependência de assets externos.
+
+Cada função `draw_*` recebe uma superfície pygame e um retângulo (uma
+célula da grade) e desenha um ícone dentro dele usando apenas primitivas
+(polígonos, círculos, retângulos). Vantagem: não há imagens .png para
+carregar; o código é autocontido e escala suavemente.
+
+Ícones mantidos aqui (um por bloco, comentário resumido no topo):
+    draw_fire            → chama pontiaguda com brilho pulsante.
+    draw_victim          → coração rosa (equação paramétrica).
+    draw_hospital        → quadrado verde com cruz branca.
+    draw_drone           → triângulo ciano com halo.
+    draw_firefighter     → escudo vermelho com cruz branca.
+    draw_goal_rescuer    → diamante roxo (FIFO).
+    draw_utility_rescuer → estrela dourada (ótima).
+    draw_carrying_marker → bolinha rosa no canto, indica socorrista
+                            carregando vítima.
+
+A função interna `_scale_color` clareia/escurece cores multiplicando
+cada canal RGB por um fator — usada para criar brilhos/pulsações.
+"""
 
 from __future__ import annotations
 

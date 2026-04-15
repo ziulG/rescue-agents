@@ -1,4 +1,22 @@
-"""Painel lateral (HUD) com status do BDI, agentes e métricas comparativas."""
+"""Painel lateral (HUD) com status do BDI, agentes e métricas comparativas.
+
+Organização do HUD (de cima para baixo), cada um desenhado por um
+método privado `_draw_*`:
+    1) Header: título, tick atual, TPS (ticks por segundo), estado
+       (pausado/rodando) e linha de controles.
+    2) BDI: snapshot numérico (nº de crenças, intenções, bombeiros
+       ocupados) + frase dos desejos fixos.
+    3) Agentes: lista vertical com id, cor e status de cada agente
+       físico. Usa `_status_color` para tingir o texto de status.
+    4) Métricas • Objetivo vs Utilidade: duas colunas lado a lado
+       mostrando, em tempo real, quem está à frente na comparação
+       exigida pelo enunciado.
+    5) Legenda: guia rápido de cor ↔ tipo de elemento.
+
+`HudContext` é apenas um contêiner de dados que o `main.py` monta a
+cada frame e passa para `Hud.draw` — evita assinaturas longas com
+vários parâmetros posicionais.
+"""
 
 from __future__ import annotations
 

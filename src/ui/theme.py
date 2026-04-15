@@ -1,4 +1,21 @@
-"""Paleta de cores e tipografia da interface."""
+"""Paleta de cores e tipografia da interface.
+
+Arquivo de "identidade visual" da simulação. Centraliza:
+    - Todas as cores (fundo, texto, agentes, eventos, status).
+    - Função `hex_to_rgb` para converter `#RRGGBB` em tupla RGB.
+    - Cache de fontes do sistema (`get_font`), evitando recriar a fonte
+      a cada frame.
+
+Significado semântico das cores-chave:
+    fire_core / fire_glow  → laranja/amarelo (fogo, com pulsação).
+    victim                 → rosa (coração da vítima).
+    hospital               → verde médico.
+    drone                  → ciano (patrulha aérea).
+    firefighter            → vermelho (escudo bombeiro).
+    goal_rescuer           → roxo (diamante FIFO).
+    utility_rescuer        → dourado (estrela ótima).
+    bdi                    → azul (comandante).
+"""
 
 from __future__ import annotations
 

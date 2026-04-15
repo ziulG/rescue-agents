@@ -1,4 +1,22 @@
-"""Renderiza o mundo (grade, eventos e agentes) na tela do pygame."""
+"""Renderiza o mundo (grade, eventos e agentes) na tela do pygame.
+
+O `Renderer` é a camada "visual pura". Ele NÃO altera a lógica do
+mundo — só lê `World` + lista de agentes e desenha. Ordem de desenho
+em cada frame (`draw`):
+    1) `_draw_grid`: fundo, quadrantes com cores sutis, linhas finas
+       de grade e linhas grossas nas divisórias Q1/Q2/Q3/Q4.
+    2) `_draw_world_events`: hospital, focos de fogo (com pulso) e
+       vítimas (coração pulsante).
+    3) `_draw_paths`: linhas semitransparentes mostrando o caminho
+       planejado de cada agente (camada overlay com alpha).
+    4) `_draw_agents`: desenha cada agente na sua célula atual,
+       escolhendo o ícone pela classe. Se o socorrista está
+       carregando vítima, sobrepõe o `carrying_marker`.
+
+Variáveis visuais principais:
+    - `self.config.cell_px`: tamanho de cada célula em pixels.
+    - `self.config.grid_origin`: canto superior-esquerdo da grade.
+"""
 
 from __future__ import annotations
 
