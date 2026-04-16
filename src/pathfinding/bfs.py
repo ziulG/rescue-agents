@@ -1,6 +1,6 @@
 """Busca em largura (Aula 06) e utilidades de distância para a grade.
 
-Este módulo fornece duas ferramentas que os agentes usam o tempo todo:
+Este módulo fornece duas ferramentas que os agentes usam o tempo inteiro:
     1) `manhattan(a, b)`: distância "de táxi" entre duas células, ou seja,
        |dx| + |dy|. É uma estimativa barata de quão longe um ponto está
        do outro, usada pelo socorrista de utilidade para decidir qual

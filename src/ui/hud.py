@@ -1,7 +1,7 @@
 """Painel lateral (HUD) com status do BDI, agentes e métricas comparativas.
 
 Organização do HUD (de cima para baixo), cada um desenhado por um
-método privado `_draw_*`:
+method privado `_draw_*`:
     1) Header: título, tick atual, TPS (ticks por segundo), estado
        (pausado/rodando) e linha de controles.
     2) BDI: snapshot numérico (nº de crenças, intenções, bombeiros

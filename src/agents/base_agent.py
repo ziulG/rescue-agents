@@ -6,7 +6,7 @@ projeto **Template Method**: a classe base define a ORDEM fixa em que as
 etapas de um tick acontecem (perceber → decidir → agir), enquanto cada
 subclasse preenche o CONTEÚDO de cada etapa à sua própria maneira.
 
-Analogia: pense num jogador de futebol. Todo jogador, em cada lance,
+Analogia: pense num jogador de futebol. Cada jogador, em cada lance,
 executa três fases — olhar o campo (perceber), decidir o que fazer
 (decidir) e executar o movimento (agir). O que muda do goleiro para o
 atacante é o CONTEÚDO dessas fases, mas a ordem é a mesma.
@@ -101,7 +101,7 @@ class BaseAgent(ABC):
         # Se não passar tracker, o agente simplesmente não registra
         # métricas (usado no BDI, que não tem posição física).
         self.metrics = metrics
-        # Estado inicial: todo agente começa ocioso até receber tarefa.
+        # Estado inicial: cada agente começa ocioso até receber tarefa.
         self.status: AgentStatus = AgentStatus.IDLE
         # Garante que exista uma caixa postal para este agente no
         # barramento (mesmo que ele nunca envie/receba).
@@ -156,7 +156,7 @@ class BaseAgent(ABC):
     def report_status(self, status: AgentStatus, **extra) -> None:
         """Atualiza `self.status` e notifica o BDI.
 
-        O BDI mantém uma tabela de quem está fazendo o quê. Este método
+        O BDI mantém uma tabela de quem está fazendo o quê. Este method
         é o "ponto único de verdade" para mudanças de estado: ele tanto
         altera a flag local quanto envia um STATUS_UPDATE para o
         comandante, garantindo que as duas coisas não saiam de sincronia.
@@ -174,7 +174,7 @@ class BaseAgent(ABC):
     def move_to(self, position: Position) -> None:
         """Move o agente para uma célula vizinha e conta o passo.
 
-        Observação: este método NÃO valida vizinhança — a responsabilidade
+        Observação: este method NÃO valida vizinhança — a responsabilidade
         de mover só para células adjacentes é de quem chama (normalmente
         acontece porque o caminho foi planejado pela BFS, que só gera
         passos válidos).
